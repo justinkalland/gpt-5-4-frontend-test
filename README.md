@@ -1,34 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AURELIA PRIVATE JOURNEYS
 
-## Getting Started
+Luxury travel landing page built with Next.js 15, the App Router, TypeScript, and Tailwind CSS v4.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production checks
 
-## Learn More
+```bash
+npm run lint
+npm run typecheck
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```text
+app/
+  api/inquiry/route.ts
+  globals.css
+  icon.svg
+  layout.tsx
+  opengraph-image.tsx
+  page.tsx
+  privacy/page.tsx
+  robots.ts
+  sitemap.ts
+  terms/page.tsx
+  twitter-image.tsx
+components/
+  scene-art.tsx
+  site-footer.tsx
+  site-header.tsx
+  sections/
+  ui/
+data/
+  content.ts
+lib/
+  cn.ts
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Notes
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- All imagery is self-generated in-project through the reusable SVG scene system in `components/scene-art.tsx`.
+- The inquiry form posts to `app/api/inquiry/route.ts`, which validates submissions and returns a success response suitable for demo deployment.
+- The project is configured for deployment on Vercel with standard `next build` output.

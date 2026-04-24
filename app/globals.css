@@ -1,1 +1,206 @@
 @import "tailwindcss";
+
+:root {
+  --background: #f3ebdf;
+  --surface: #fbf4e8;
+  --surface-strong: #fff8ef;
+  --foreground: #1a1410;
+  --muted: #6e6052;
+  --muted-strong: #4a3f35;
+  --ink: #0d0a08;
+  --ink-soft: #17120f;
+  --line: rgba(47, 35, 24, 0.12);
+  --line-strong: rgba(247, 241, 232, 0.16);
+  --accent: #c7a876;
+  --accent-strong: #e1c18d;
+  --accent-deep: #9f7a50;
+  --shadow: 0 48px 120px -68px rgba(15, 10, 7, 0.62);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(223, 196, 154, 0.2), transparent 28%),
+    linear-gradient(180deg, #f7f0e4 0%, #efe5d8 100%);
+  color: var(--foreground);
+  font-family: var(--font-sans), sans-serif;
+}
+
+main {
+  isolation: isolate;
+}
+
+* {
+  border-color: var(--line);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(199, 168, 118, 0.35);
+  color: var(--ink);
+}
+
+@layer utilities {
+  .container-shell {
+    @apply mx-auto w-full max-w-[1480px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .section-space {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  .headline-display {
+    font-family: var(--font-display), serif;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+    line-height: 0.93;
+  }
+
+  .eyebrow {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.34em];
+  }
+
+  .body-muted {
+    color: var(--muted);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(89, 72, 50, 0.2),
+      transparent
+    );
+  }
+
+  .surface-dark {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 18, 15, 0.98) 0%,
+      rgba(13, 10, 8, 0.99) 100%
+    );
+    color: #f6f1e8;
+  }
+
+  .surface-light {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 249, 241, 0.97) 0%,
+      rgba(248, 239, 225, 0.92) 100%
+    );
+  }
+
+  .rich-shadow {
+    box-shadow: var(--shadow);
+  }
+
+  .image-noise {
+    background-image: radial-gradient(
+      rgba(255, 255, 255, 0.1) 0.8px,
+      transparent 0.8px
+    );
+    background-size: 18px 18px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] transition duration-300;
+    border: 1px solid rgba(216, 186, 137, 0.42);
+    background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+    color: var(--ink);
+    box-shadow: 0 18px 44px -20px rgba(201, 169, 117, 0.78);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    filter: saturate(1.04);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] transition duration-300;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #f7f1e8;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+  }
+
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] transition duration-300;
+    color: inherit;
+  }
+
+  .btn-ghost:hover {
+    letter-spacing: 0.28em;
+  }
+
+  .field-label {
+    @apply text-[0.66rem] font-semibold uppercase tracking-[0.28em];
+    color: rgba(247, 241, 232, 0.64);
+  }
+
+  .field-shell {
+    @apply w-full rounded-[22px] border px-4 py-3.5 text-sm outline-none transition duration-300;
+    border-color: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #f7f1e8;
+  }
+
+  .field-shell::placeholder {
+    color: rgba(247, 241, 232, 0.42);
+  }
+
+  .field-shell:focus {
+    border-color: rgba(209, 179, 126, 0.65);
+    box-shadow: 0 0 0 4px rgba(209, 179, 126, 0.12);
+  }
+
+  .field-shell option {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
